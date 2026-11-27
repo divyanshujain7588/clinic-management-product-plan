@@ -1,0 +1,25 @@
+# Built documentation site
+site/
+
+# Python / local tooling
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Secrets (never commit)
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Internal working drafts
+docs/_*.md

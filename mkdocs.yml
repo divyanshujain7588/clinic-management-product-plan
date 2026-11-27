@@ -1,0 +1,51 @@
+site_name: Clinic Management App Plan
+site_description: Clinic Management App ka simple product plan. 3 panel aur unke features (planning only, v1.0.0).
+site_url: https://divyanshujain7588.github.io/clinic-management-product-plan/
+repo_url: https://github.com/divyanshujain7588/clinic-management-product-plan
+repo_name: clinic-management-product-plan
+edit_uri: ""
+docs_dir: docs
+copyright: Product plan v1.0.0 · Status Planning
+
+theme:
+  name: material
+  language: en
+  icon:
+    logo: material/hospital-building
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+  font:
+    text: Inter
+    code: JetBrains Mono
+
+extra_css:
+  - assets/extra.css
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Home: index.md

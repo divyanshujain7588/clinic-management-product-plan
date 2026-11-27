@@ -1,0 +1,9 @@
+/* Light touch on top of Material: wider page so the 3 panel cards sit side by side. */
+.md-grid { max-width: 1280px; }
+
+.md-typeset .mermaid { text-align: center; margin: 1.2em 0; }
+
+.md-typeset .grid.cards > ul > li { border-radius: 12px; }
+.md-typeset .grid.cards li li { margin-bottom: 0.25em; }
+
+.hero-meta { opacity: 0.75; font-size: 0.8rem; }
