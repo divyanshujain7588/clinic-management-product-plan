@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.3.0] - 2026-11-27
+
+### Removed
+- Workflows section (too complex for the presentation). The overview diagram stays.
+
 ## [1.2.0] - 2026-11-27
 
 ### Changed
