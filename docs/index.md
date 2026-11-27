@@ -5,24 +5,28 @@ hide:
 
 # Clinic Management App: Product Plan
 
-<p class="hero-meta">Version <strong>v1.1.0</strong> · Status <strong>Planning</strong> · Abhi sirf plan hai, app nahi bana</p>
+<p class="hero-meta">Version <strong>v1.2.0</strong> · Status <strong>Planning</strong> · Abhi sirf plan hai, app nahi bana</p>
 
 One app that connects the **3 main users of a clinic**: the **Receptionist**, the **Doctor** and the **Patient**.
 It covers the full patient journey in one place: registration → appointment → consultation → prescription → bill → reminders → follow-up.
-Patients can visit the clinic, or consult from home over audio, video or chat.
 
-## How the 3 panels connect
+**For patients, WhatsApp is the main channel.** Reminders, prescriptions, bills, medicine reminders, follow-ups and the "thank you for visiting" message all go through a **WhatsApp bot**. If a patient needs help, they can ask the bot to connect them to the clinic's receptionist. Patient ko alag app download karna zaroori nahi hai.
+
+## How it all connects
 
 ```mermaid
 flowchart LR
     R["Clinic Panel<br/>Receptionist"] <--> S[("One common system")]
     D["Doctor Panel<br/>Doctor"] <--> S
-    P["Patient Panel<br/>Patient"] <--> S
+    S <--> W["WhatsApp Bot"]
+    W <--> P["Patient<br/>on WhatsApp"]
+    S <-.-> A["Patient Panel<br/>optional app"]
+    A <-.-> P
 ```
 
-When something changes in one panel (for example, an appointment is booked), the other two panels update instantly.
+When something changes in one place (for example, an appointment is booked), everything else updates instantly and the patient gets a WhatsApp message.
 
-## The 3 panels and their features
+## Panels and features
 
 <div class="grid cards" markdown>
 
@@ -37,7 +41,7 @@ When something changes in one panel (for example, an appointment is booked), the
     - Reschedule or cancel appointments
     - Billing and invoice generation
     - Book follow-up appointments
-    - Appointment reminders (sent automatically)
+    - WhatsApp chat inbox: reply to patients who ask the bot for the clinic `new`
     - Handle patient queries
     - Coordinate with the doctor
     - Queue management: kaun pehle, kaun baad mein
@@ -56,30 +60,39 @@ When something changes in one panel (for example, an appointment is booked), the
     - Audio consultation
     - Video consultation
     - Chat consultation
-    - Digital prescription
+    - Digital prescription (auto-sent to the patient on WhatsApp)
     - Coordinate with the receptionist
     - Live queue: call the next patient
 
--   :material-account-heart: **3. Patient Panel (Patient)**
+-   :material-whatsapp: **3. WhatsApp Bot (for patients)**
 
     ---
 
-    - Login and sign-up with mobile OTP `new`
-    - Book appointments directly `new`
-    - Cancel or reschedule appointments `new`
-    - Join audio, video or chat consultations `new`
-    - View and download prescriptions `new`
-    - Upload medical reports `new`
-    - Bills and payment history `new`
-    - Medicine reminders
-    - Follow-up reminders
-    - Message the doctor
-    - Message the receptionist
-    - Ratings and feedback
+    - Appointment confirmation
+    - Appointment reminders
+    - "Thank you for visiting" message after the visit
+    - Prescription PDF on WhatsApp
+    - Bill and invoice on WhatsApp
+    - Medicine reminders from the prescription
+    - Follow-up reminders, book the follow-up from chat
+    - Book, reschedule or cancel appointments from chat
+    - "Talk to clinic": connects the patient to the receptionist
+    - Rating and feedback after the visit
+
+-   :material-account-heart: **4. Patient Panel (optional app)**
+
+    ---
+
+    - Login with mobile OTP
+    - Book, cancel or reschedule appointments
+    - Join audio, video or chat consultations
+    - Full history of prescriptions and bills
+    - Upload medical reports
+    - Message the doctor (clinical questions)
 
 </div>
 
-> `new` = not in the founder's original list. The patient panel was incomplete, so we added these essential features.
+> **Change in v1.2.0:** reminders, prescriptions, bills, follow-ups and the "thank you" message moved from the Patient Panel to WhatsApp. The Patient Panel is now optional, for people who want video calls, full history or report uploads.
 
 ## Workflows
 
@@ -87,19 +100,20 @@ Yeh dikhata hai ki features ek panel se doosre panel tak kaise flow karte hain.
 
 ### 1. Complete patient journey
 
-The full journey from start to finish, and which panel handles each step.
+The full journey from start to finish, and who handles each step.
 
 ```mermaid
 flowchart TD
-    subgraph PP["Patient Panel"]
-        A1["Patient signs up with mobile OTP"]
-        A2["Books an appointment"]
-        A9["Gets prescription, bill and reminders"]
-        A10["Gives rating and feedback"]
+    subgraph W["WhatsApp Bot"]
+        A1["Patient books on WhatsApp"]
+        A2["Confirmation and reminder"]
+        A8["Thank you message, prescription and bill"]
+        A9["Medicine reminders"]
+        A10["Follow-up reminder"]
+        A11["Rating and feedback"]
     end
     subgraph CP["Clinic Panel"]
-        B1["Receptionist registers walk-in patient"]
-        B2["Books appointment for the patient"]
+        B1["Receptionist books for walk-in or phone patient"]
         B3["Checks in the patient and adds to queue"]
         B8["Generates invoice and records payment"]
         B9["Books follow-up appointment"]
@@ -112,42 +126,49 @@ flowchart TD
         C7["Issues digital prescription"]
         C8["Recommends follow-up"]
     end
-    A1 --> A2 --> C1
-    B1 --> B2 --> C1
-    C1 --> B3 --> C4 --> C5 --> C6 --> C7 --> B8
-    C7 --> C8 --> B9
-    B8 --> A9 --> A10
+    A1 --> C1
+    B1 --> C1
+    C1 --> A2 --> B3 --> C4 --> C5 --> C6 --> C7 --> B8
+    B8 --> A8 --> A9
+    A8 --> A11
+    C7 --> C8 --> A10 --> B9
 ```
 
 ### 2. Appointment booking
 
-The patient books it themselves, or the receptionist books it for them.
+The patient books on WhatsApp (or the app), or the receptionist books it for them.
 
 ```mermaid
 sequenceDiagram
-    participant P as Patient Panel
+    participant P as Patient on WhatsApp
+    participant W as WhatsApp Bot
     participant R as Clinic Panel
     participant S as System
     participant D as Doctor Panel
     alt Patient books it
-        P->>S: Choose doctor, type and time slot
+        P->>W: Hi, I want an appointment
+        W->>P: Shows doctors and free slots
+        P->>W: Picks a slot
+        W->>S: Book the slot
     else Receptionist books it
         R->>S: Search patient and pick a free slot
     end
     S->>S: Lock the slot so it cannot be double booked
     S-->>D: Appointment added to doctor schedule
     S-->>R: Appointment shows on dashboard
-    S-->>P: Booking confirmed via SMS and app
-    Note over S,P: Reminder sent automatically before the appointment
+    S-->>W: Send confirmation
+    W-->>P: Booking confirmed with date and time
+    Note over W,P: Reminder sent on WhatsApp before the appointment
 ```
 
-### 3. Clinic visit: check-in to payment
+### 3. Clinic visit: check-in to "thank you"
 
 ```mermaid
 sequenceDiagram
-    participant P as Patient
+    participant P as Patient on WhatsApp
     participant R as Clinic Panel
     participant D as Doctor Panel
+    participant W as WhatsApp Bot
     P->>R: Arrives at the clinic
     R->>R: Check-in and add to queue
     R-->>D: Patient arrived and waiting
@@ -155,58 +176,81 @@ sequenceDiagram
     D->>D: Consultation, diagnosis and notes
     D->>D: Issue digital prescription
     D-->>R: Consultation completed
-    D-->>P: Prescription appears in Patient Panel
     R->>R: Generate invoice and record payment
-    R-->>P: Bill appears in Patient Panel
-    Note over P: Medicine reminders start from the prescription
+    W-->>P: Thank you for visiting
+    W-->>P: Prescription PDF and bill
+    Note over W,P: Medicine reminders start on WhatsApp
 ```
 
 ### 4. Online consultation: audio, video or chat
 
 ```mermaid
 sequenceDiagram
-    participant P as Patient Panel
+    participant P as Patient
+    participant W as WhatsApp Bot
     participant S as System
     participant D as Doctor Panel
-    P->>S: Book an online appointment
-    S-->>P: Reminder with join link
+    P->>W: Book an online appointment
+    W-->>P: Reminder with join link
     D->>S: Start consultation at the scheduled time
-    S-->>P: Doctor is ready, join now
+    W-->>P: Doctor is ready, tap the link to join
     P->>D: Audio, video or chat consultation
     alt Connection fails
-        S-->>P: Retry, switch to audio, or reschedule free
+        W-->>P: Retry, switch to audio, or reschedule free
     end
     D->>S: Diagnosis and digital prescription
-    S-->>P: Prescription and bill in Patient Panel
+    W-->>P: Prescription and bill on WhatsApp
 ```
 
-### 5. Follow-up
+### 5. Medicine reminders
 
 ```mermaid
 flowchart LR
-    F1["Doctor recommends follow-up<br/>e.g. after 7 days"] --> F2["Patient gets follow-up reminder"]
+    M1["Doctor issues prescription<br/>e.g. Paracetamol 2 times a day for 5 days"] --> M2["System creates the reminder schedule"]
+    M2 --> M3["WhatsApp reminder at each dose time"]
+    M3 --> M4{"Prescription changed?"}
+    M4 -->|"Yes"| M5["Old reminders stop, new ones start"]
+    M4 -->|"No"| M6["Reminders end when the course ends"]
+    M3 --> M7["Patient replies STOP to turn off"]
+```
+
+### 6. Follow-up
+
+```mermaid
+flowchart LR
+    F1["Doctor recommends follow-up<br/>e.g. after 7 days"] --> F2["WhatsApp follow-up reminder"]
     F2 --> F3{"Who books it?"}
-    F3 -->|"Patient"| F4["Books from Patient Panel"]
+    F3 -->|"Patient"| F4["Taps Book in WhatsApp chat"]
     F3 -->|"Receptionist"| F5["Books from Clinic Panel"]
     F4 --> F6["Added to doctor schedule"]
     F5 --> F6
+    F6 --> F7["WhatsApp confirmation"]
 ```
 
-### 6. Patient query and doctor escalation
+### 7. Talk to clinic: bot to receptionist
 
-Non-medical questions go to the receptionist. Medical questions go to the doctor.
+The bot handles simple things itself. If the patient wants a person, the chat goes to the receptionist.
 
 ```mermaid
-flowchart LR
-    Q1["Patient sends a query"] --> Q2{"Type of query"}
-    Q2 -->|"Booking, bill, clinic info"| Q3["Receptionist answers"]
-    Q2 -->|"Medical question"| Q4["Receptionist escalates to doctor"]
-    Q4 --> Q5["Doctor replies to patient directly"]
-    Q3 --> Q6["Query resolved"]
-    Q5 --> Q6
+sequenceDiagram
+    participant P as Patient on WhatsApp
+    participant W as WhatsApp Bot
+    participant R as Clinic Panel
+    participant D as Doctor Panel
+    P->>W: Message
+    W->>P: Menu - Book, My appointments, Prescription, Bill, Talk to clinic
+    P->>W: Talk to clinic
+    W->>R: Chat handed over to receptionist inbox
+    R->>P: Receptionist replies on WhatsApp
+    alt Medical question
+        R->>D: Escalate to doctor
+        D->>P: Doctor replies
+    end
+    R->>W: Mark chat resolved, bot takes over again
+    Note over W,R: Outside clinic hours the bot says when the clinic will reply
 ```
 
-> **Note:** This app is not an emergency service. For urgent messages, the patient sees: "In an emergency, call 112 or go to the nearest hospital."
+> **Note:** This app is not an emergency service. The bot never gives medical advice. For urgent messages it replies: "In an emergency, call 112 or go to the nearest hospital."
 
 ## RBAC: who can do what
 
@@ -228,8 +272,9 @@ RBAC (role-based access control) decides what each role can see and do.
 | Cancel or reverse a payment | ❌ | ❌ | ❌ | ✅ |
 | View revenue | ❌ | ✅ Own only | ❌ | ✅ Whole clinic |
 | Audio, video and chat consultation | ❌ | ✅ | ✅ Own | ❌ |
-| Clinical chat with the patient | ❌ | ✅ | ✅ | ❌ |
-| Admin chat (booking, bills) | ✅ | ⚠️ If escalated | ✅ | ✅ |
+| Reply to patient WhatsApp chats | ✅ | ⚠️ If escalated | - | ✅ |
+| Change WhatsApp message templates | ❌ | ❌ | ❌ | ✅ |
+| Get prescription and bill on WhatsApp | ❌ | ❌ | ✅ Own | ❌ |
 | Upload medical reports | ✅ | ✅ | ✅ Own | ❌ |
 | Add or remove staff, clinic settings | ❌ | ❌ | ❌ | ✅ |
 | View audit log | ❌ | ❌ | ❌ | ✅ |
@@ -238,7 +283,10 @@ RBAC (role-based access control) decides what each role can see and do.
 
 **Key rules**
 
-- **Medical data is private:** only doctors and the patient can see medical history, diagnosis and prescriptions. The receptionist cannot.
-- **Only the doctor can write prescriptions.** Once issued, a prescription is never edited. Any change creates a new version.
+- **Medical data is private:** only doctors and the patient can see medical history, diagnosis and prescriptions. The receptionist cannot, even inside the WhatsApp inbox. Prescription PDFs are sent by the system, not typed by staff.
+- **Only the doctor can write prescriptions.** Once issued, a prescription is never edited. Any change creates a new version and updates the medicine reminders.
+- **WhatsApp needs patient consent:** the patient agrees (opt-in) to receive messages, and can reply STOP anytime. Prescriptions and bills go only to the patient's registered number.
 - **Every clinic's data is separate:** Clinic A can never see Clinic B's patients.
 - **Every important action is logged:** who viewed or changed medical records, prescriptions and bills.
+
+> **To verify before launch:** WhatsApp Business API approval, message template approval, and the rules for sending medical documents over WhatsApp in India.

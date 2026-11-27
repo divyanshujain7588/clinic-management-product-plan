@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.2.0] - 2026-11-27
+
+### Changed
+- WhatsApp is now the main channel for patients: confirmations, reminders, thank-you message, prescriptions, bills, medicine reminders and follow-ups.
+- Patient Panel is now optional (video calls, full history, report uploads).
+
+### Added
+- WhatsApp Bot section, including "Talk to clinic" handover to the receptionist.
+- Receptionist WhatsApp chat inbox.
+- Workflows for medicine reminders and bot-to-receptionist handover.
+- RBAC rows and consent rule for WhatsApp.
+
 ## [1.1.0] - 2026-11-27
 
 ### Changed
