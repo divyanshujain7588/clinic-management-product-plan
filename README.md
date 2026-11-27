@@ -1,11 +1,11 @@
 # Clinic Management App: Product Plan
 
-Version **v1.4.0** · Status **Planning** · Abhi sirf plan hai, app nahi bana
+Version **v1.5.0** · Status **Planning** · Abhi sirf plan hai, app nahi bana
 
-One app that connects the **3 main users of a clinic**: the **Receptionist**, the **Doctor** and the **Patient**.
+One system that connects the **3 main users of a clinic**: the **Receptionist**, the **Doctor** and the **Patient**.
 It covers the full patient journey in one place: registration → appointment → consultation → prescription → bill → reminders → follow-up.
 
-**For patients, WhatsApp is the main channel.** Reminders, prescriptions, bills, medicine reminders, follow-ups and the "thank you for visiting" message all go through a **WhatsApp bot**. If a patient needs help, they can ask the bot to connect them to the clinic's receptionist. Patient ko alag app download karna zaroori nahi hai.
+**For patients, everything happens on WhatsApp. There is no patient app.** Booking, reminders, prescriptions, bills, medicine reminders, follow-ups and the "thank you for visiting" message all go through a **WhatsApp bot**. If a patient needs help, they can ask the bot to connect them to the clinic's receptionist. Patient ko koi app download nahi karna padega.
 
 ## How it all connects
 
@@ -15,8 +15,6 @@ flowchart LR
     D["Doctor Panel<br/>Doctor"] <--> S
     S <--> W["WhatsApp Bot"]
     W <--> P["Patient<br/>on WhatsApp"]
-    S <-.-> A["Patient Panel<br/>optional app"]
-    A <-.-> P
 ```
 
 When something changes in one place (for example, an appointment is booked), everything else updates instantly and the patient gets a WhatsApp message.
@@ -63,19 +61,14 @@ When something changes in one place (for example, an appointment is booked), eve
 - Medicine reminders from the prescription
 - Follow-up reminders, book the follow-up from chat
 - Book, reschedule or cancel appointments from chat
+- Join link for audio, video or chat consultation
+- "My prescriptions" and "My bills": past records on request
+- Send medical reports as photo or PDF in the chat
 - "Talk to clinic": connects the patient to the receptionist
+- Medical questions go to the doctor through the clinic
 - Rating and feedback after the visit
 
-### 4. Patient Panel (optional app)
-
-- Login with mobile OTP
-- Book, cancel or reschedule appointments
-- Join audio, video or chat consultations
-- Full history of prescriptions and bills
-- Upload medical reports
-- Message the doctor (clinical questions)
-
-> **Change in v1.2.0:** reminders, prescriptions, bills, follow-ups and the "thank you" message moved from the Patient Panel to WhatsApp. The Patient Panel is now optional, for people who want video calls, full history or report uploads.
+> **Change in v1.5.0:** the Patient Panel app is removed. Patients do everything on WhatsApp: booking, reminders, prescriptions, bills, follow-ups, reports and talking to the clinic. The product now has **2 panels** (Clinic and Doctor) plus the **WhatsApp bot** for patients.
 
 ## Workflows
 

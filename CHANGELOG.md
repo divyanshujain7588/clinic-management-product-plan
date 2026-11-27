@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.0] - 2026-11-27
+
+### Removed
+- Patient Panel app. Patients use only WhatsApp.
+
+### Added
+- WhatsApp bot: consultation join link, past prescriptions and bills on request, report upload in chat, medical questions routed to the doctor.
+
 ## [1.4.0] - 2026-11-27
 
 ### Added
