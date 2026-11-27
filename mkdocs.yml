@@ -1,11 +1,11 @@
 site_name: Clinic Management App Plan
-site_description: Clinic Management App ka simple product plan. 3 panel aur unke features (planning only, v1.0.0).
+site_description: Clinic Management App ka simple product plan. 3 panels, workflows and RBAC (planning only, v1.1.0).
 site_url: https://divyanshujain7588.github.io/clinic-management-product-plan/
 repo_url: https://github.com/divyanshujain7588/clinic-management-product-plan
 repo_name: clinic-management-product-plan
 edit_uri: ""
 docs_dir: docs
-copyright: Product plan v1.0.0 · Status Planning
+copyright: Product plan v1.1.0 · Status Planning
 
 theme:
   name: material
@@ -36,6 +36,10 @@ extra_css:
   - assets/extra.css
 
 markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
   - attr_list
   - md_in_html
   - pymdownx.emoji:
