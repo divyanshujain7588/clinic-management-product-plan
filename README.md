@@ -1,6 +1,6 @@
 # Clinic Management App: Product Plan
 
-Version **v1.3.0** · Status **Planning** · Abhi sirf plan hai, app nahi bana
+Version **v1.4.0** · Status **Planning** · Abhi sirf plan hai, app nahi bana
 
 One app that connects the **3 main users of a clinic**: the **Receptionist**, the **Doctor** and the **Patient**.
 It covers the full patient journey in one place: registration → appointment → consultation → prescription → bill → reminders → follow-up.
@@ -76,6 +76,45 @@ When something changes in one place (for example, an appointment is booked), eve
 - Message the doctor (clinical questions)
 
 > **Change in v1.2.0:** reminders, prescriptions, bills, follow-ups and the "thank you" message moved from the Patient Panel to WhatsApp. The Patient Panel is now optional, for people who want video calls, full history or report uploads.
+
+## Workflows
+
+Simple flow of how things move between the panels.
+
+### 1. Appointment booking
+
+```mermaid
+flowchart LR
+    A["Patient books on WhatsApp<br/>or receptionist books"] --> B["Doctor's schedule<br/>updated"] --> C["WhatsApp<br/>confirmation"] --> D["WhatsApp reminder<br/>before visit"]
+```
+
+### 2. Clinic visit
+
+```mermaid
+flowchart LR
+    A["Patient arrives"] --> B["Receptionist<br/>checks in"] --> C["Doctor<br/>consultation"] --> D["Digital<br/>prescription"] --> E["Bill and<br/>payment"] --> F["WhatsApp: thank you,<br/>prescription and bill"]
+```
+
+### 3. Online consultation
+
+```mermaid
+flowchart LR
+    A["Book online<br/>appointment"] --> B["Join link<br/>on WhatsApp"] --> C["Audio, video<br/>or chat with doctor"] --> D["Prescription and bill<br/>on WhatsApp"]
+```
+
+### 4. After the visit
+
+```mermaid
+flowchart LR
+    A["Medicine reminders<br/>on WhatsApp"] --> B["Follow-up reminder<br/>on WhatsApp"] --> C["Patient books<br/>follow-up from chat"] --> D["Feedback<br/>on WhatsApp"]
+```
+
+### 5. Talk to clinic
+
+```mermaid
+flowchart LR
+    A["Patient messages<br/>the bot"] --> B["Taps<br/>Talk to clinic"] --> C["Receptionist<br/>replies"] --> D["Medical question?<br/>Goes to doctor"]
+```
 
 > **Note:** This app is not an emergency service. The bot never gives medical advice. For urgent messages it replies: "In an emergency, call 112 or go to the nearest hospital."
 

@@ -1,11 +1,11 @@
 site_name: Clinic Management App Plan
-site_description: Clinic Management App ka simple product plan. panels, WhatsApp bot and RBAC (planning only, v1.3.0).
+site_description: Clinic Management App ka simple product plan. panels, WhatsApp bot, simple workflows and RBAC (planning only, v1.4.0).
 site_url: https://divyanshujain7588.github.io/clinic-management-product-plan/
 repo_url: https://github.com/divyanshujain7588/clinic-management-product-plan
 repo_name: clinic-management-product-plan
 edit_uri: ""
 docs_dir: docs
-copyright: Product plan v1.3.0 · Status Planning
+copyright: Product plan v1.4.0 · Status Planning
 
 theme:
   name: material

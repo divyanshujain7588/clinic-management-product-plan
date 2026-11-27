@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.4.0] - 2026-11-27
+
+### Added
+- 5 simple one-line workflows: booking, clinic visit, online consultation, after the visit, talk to clinic.
+
 ## [1.3.0] - 2026-11-27
 
 ### Removed
